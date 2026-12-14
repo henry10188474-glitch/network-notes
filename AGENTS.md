@@ -12,7 +12,7 @@
 | `content/wiki/` | **你寫** | 概念頁（例如 VLAN、DHCP）和 `總索引.md` |
 | `content/附件/` | 我放 | 圖片、截圖 |
 | `content/templates/` | 我放 | Obsidian 範本，不會發布 |
-| `content/private/` | 我放 | 不公開的筆記，不會上傳也不會發布。**你不要去讀或引用** |
+| `私人筆記/` | 我寫 | 私人筆記，只存在我的電腦，不會上傳也不會發布。**你不要去讀、引用或搬動** |
 | `_meta/標籤表.md` | 你維護 | 全站可用的標籤清單 |
 | `_meta/log.md` | 你維護 | 每次整理的紀錄，只往下加，不刪舊的 |
 
@@ -98,5 +98,6 @@ description: 一句話
 
 - 刪除任何檔案（要刪先問我）
 - 改 `quartz.config.yaml`、`.github/`、`.obsidian/` 裡的設定（要改先問我）
-- 讀取或引用 `content/private/`
-- 自己 git commit 或 push
+- 讀取、引用或搬動 `私人筆記/` 裡的東西（除非我在對話裡明確指定某一篇）
+- 把任何檔案從 `私人筆記/` 搬到 `content/`（要公開由我自己決定）
+- 自己 git commit 或 push（我在對話裡明確說要上傳時除外）

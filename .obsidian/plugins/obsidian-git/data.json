@@ -1,0 +1,14 @@
+{
+  "commitMessage": "更新筆記：{{date}}",
+  "autoCommitMessage": "自動上傳：{{date}}",
+  "autoSaveInterval": 10,
+  "autoPushInterval": 0,
+  "autoPullInterval": 0,
+  "autoPullOnBoot": false,
+  "autoBackupAfterFileChange": false,
+  "pullBeforePush": true,
+  "syncMethod": "merge",
+  "disablePush": false,
+  "showStatusBar": true,
+  "disablePopupsForNoChanges": true
+}

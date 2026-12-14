@@ -1,42 +1,37 @@
 # 網工班學習歷程
 
-用 Obsidian 寫、AI 助手整理連結、Quartz 轉成網頁、GitHub Pages 發布的部落格。
+用 Obsidian 寫筆記，存檔後自動上傳到 GitHub，GitHub Actions 再用 Quartz 轉成網頁發布到 GitHub Pages。
 
-## 資料夾說明
+網站：https://henry10188474-glitch.github.io/network-notes/
 
-- `content/文章/`：我寫的文章（網站上看得到）
+## 公開和私人筆記
 
-- `content/wiki/`：AI 助手維護的概念頁和總索引
+| 資料夾 | 會上傳 GitHub？ | 會出現在網站？ | 用途 |
+| ------ | -------------- | -------------- | ---- |
+| `content/文章/` | 會 | 會（`draft: true` 的不會） | 要公開的文章 |
+| `content/wiki/` | 會 | 會 | AI 助手整理的概念頁和總索引 |
+| `私人筆記/` | **不會** | **不會** | 只留在自己電腦的筆記 |
 
-- `content/附件/`：圖片
+- 想公開一篇私人筆記：把它從 `私人筆記/` 拖到 `content/文章/`，加上文章範本的屬性區。
 
-- `content/templates/`：Obsidian 範本（不會發布）
+- 注意：GitHub 儲存庫是公開的，`draft: true` 的草稿雖然不會出現在網站上，但在 GitHub 上看得到原始檔。真正不想給人看的內容放 `私人筆記/`。
 
-- `content/private/`：不公開的筆記（不會上傳到 GitHub）
+- `私人筆記/` 不會上傳，所以也沒有雲端備份，電腦壞掉就沒了，記得自己另外備份。
 
-- `_meta/`：標籤表和整理紀錄（不會發布）
+## 自動上傳（Obsidian Git 外掛）
 
-- `AGENTS.md`：給 AI 助手看的工作規則
+- 每 10 分鐘自動做一次：commit → pull → push。
 
-## 每篇文章的流程
+- 想馬上上傳：按 `Ctrl + P`，輸入「Git: Commit-and-sync」。
 
-1. Obsidian 裡按 `Ctrl+N` 新增筆記，再用「插入範本」套用「文章範本」
+- push 之後約 1～2 分鐘，GitHub Actions 會自動更新網站。
 
-2. 專心寫內文，`draft: true` 先不要動
+## 寫一篇文章
 
-3. 請 AI 助手「整理 這篇文章」，它會補標籤、加連結、更新概念頁和總索引
+1. `Ctrl + N` 新增筆記（會放在 `content/文章/`）
 
-4. 自己看過一遍，沒問題就把 `draft` 改成 `false`
+2. `Ctrl + P` →「範本：插入範本」→「文章範本」
 
-5. 用 GitHub Desktop（或 git）commit 並 push，約 1～2 分鐘後網站就會更新
+3. 寫完把 `draft: true` 改成 `false`
 
-## 本機預覽（可以不做）
-
-想在上傳前先看網頁長什麼樣子，才需要這一步。
-
-1. 安裝 Node.js 22.22 以上和 Git
-
-2. 在「網工班」旁邊（也就是桌面）下載 Quartz：
-   `git clone https://github.com/jackyzha0/quartz.git`
-
-3. 雙擊 `本機預覽.bat`，等它跑完後打開 http://localhost:8080
+4. 等自動上傳，或手動 Commit-and-sync
