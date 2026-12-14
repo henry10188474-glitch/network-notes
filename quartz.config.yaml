@@ -3,7 +3,8 @@ extends: default
 configuration:
   pageTitle: 網工班學習歷程
   locale: zh-TW
-  # baseUrl 不填：GitHub Action 會自動用「帳號.github.io/儲存庫名稱」
+  # 網站網址（儲存庫網站一定要帶 /network-notes），少了這行網站內的連結會 404
+  baseUrl: henry10188474-glitch.github.io/network-notes
   ignorePatterns:
     - private
     - templates
