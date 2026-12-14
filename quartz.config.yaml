@@ -1,0 +1,17 @@
+# 只寫跟 Quartz 預設不同的地方，其餘沿用官方預設
+extends: default
+configuration:
+  pageTitle: 網工班學習歷程
+  locale: zh-TW
+  # baseUrl 不填：GitHub Action 會自動用「帳號.github.io/儲存庫名稱」
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  # 只發布有被文章用到的圖片，草稿裡的圖片不會外流
+  publishAssets: referenced
+  theme:
+    typography:
+      header: Noto Sans TC
+      body: Noto Sans TC
+      code: IBM Plex Mono
