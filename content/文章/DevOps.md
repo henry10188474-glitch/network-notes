@@ -1,11 +1,13 @@
 ---
-title: DevOps
+title: DevOps簡單介紹
 date: 2026-12-14
 tags:
   - 雲端
 description: 用傳統工廠接單到出貨的流程，對照 DevOps 從寫程式到上線的軟體生產流程
 ---
+****
 
+**DevOps** 是軟體開發（Development）與 IT 維運（Operations）的結合，強調透過文化協作、流程自動化與工具整合，讓軟體更快、更穩定地交付與更新。
 **
 
 一、傳統工廠與 [[DevOps概念|DevOps]] 的對照 
@@ -23,9 +25,10 @@ description: 用傳統工廠接單到出貨的流程，對照 DevOps 從寫程�
 
 二、DevOps 軟體生產流程 
 
-開發環境(開發人員撰程式)github space
+開發環境(開發人員撰程式) github space
 
 程式碼(code)  
+
 共享儲存庫([[GitHub|gitHub]]、gitLab)
 
 封裝+測試([[GitHub Actions|github actions]])單元測試、 整合測試
