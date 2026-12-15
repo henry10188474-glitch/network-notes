@@ -24,7 +24,7 @@ description: DevOps 概念頁：開發（Dev）和維運（Ops）一起合作、
 | 放程式碼 | [[GitHub]]、GitLab |
 | 自動測試、打包 | [[GitHub Actions]] |
 | 存放打包好的映像檔 | [[Docker Registry]] |
-| 正式環境 | AWS 等雲端主機 |
+| 正式環境 | [[AWS]] 等雲端主機 |
 
 ## 提到這個概念的文章
 
