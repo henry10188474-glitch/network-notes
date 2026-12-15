@@ -33,11 +33,11 @@ Tunnel 是通道，加密是保護通道裡的資料，兩個不是同一件事�
 
 口訣：**防偷看、防竄改、防冒充**
 
-| 特色 | 防什麼 | 用的技術 |
-| ---- | ---- | ---- |
-| Confidentiality 機密性 | 資料被偷看 | DES、3DES、AES |
-| Data Integrity 完整性 | 資料被竄改 | HMAC-MD5、HMAC-SHA-1、HMAC-SHA-2 |
-| Peer Authentication 身分驗證 | 身分被冒充 | PSK、RSA 簽章 |
+| 特色                       | 防什麼   | 用的技術                           |
+| ------------------------ | ----- | ------------------------------ |
+| Confidentiality 機密性      | 資料被偷看 | DES、3DES、AES                   |
+| Data Integrity 完整性       | 資料被竄改 | HMAC-MD5、HMAC-SHA-1、HMAC-SHA-2 |
+| Peer Authentication 身分驗證 | 身分被冒充 | PSK(預先共用金鑰)、RSA 簽章             |
 
 另外，**DH（Diffie-Hellman）** 負責金鑰交換：兩邊各自算出同一把金鑰，金鑰本身不用在網路上傳。
 
