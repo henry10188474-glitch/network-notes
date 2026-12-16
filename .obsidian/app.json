@@ -1,6 +1,6 @@
 {
   "newFileLocation": "folder",
-  "newFileFolderPath": "content/文章",
+  "newFileFolderPath": "content",
   "attachmentFolderPath": "content/附件",
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,

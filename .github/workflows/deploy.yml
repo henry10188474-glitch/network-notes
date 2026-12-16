@@ -63,8 +63,9 @@ jobs:
       - name: Check every article was built
         run: |
           missing=0
-          for f in content/文章/*.md; do
+          for f in content/*.md; do
             name=$(basename "$f" .md)
+            [ "$name" = "index" ] && continue  # 首頁上面已經檢查過
             # 網頁標題用 frontmatter 的 title，沒寫 title 才用檔名
             title=$(sed -n 's/^title: *//p' "$f" | head -n 1 | tr -d '\r"')
             [ -z "$title" ] && title="$name"
@@ -73,7 +74,7 @@ jobs:
               missing=$((missing+1))
             fi
           done
-          echo "檢查了 $(ls content/文章/*.md | wc -l) 篇文章，缺少 $missing 篇"
+          echo "檢查了 $(ls content/*.md | grep -v "/index.md$" | wc -l) 篇文章，缺少 $missing 篇"
           test "$missing" -eq 0
 
   # 第三站：前兩站都通過，才發布到 GitHub Pages
