@@ -1,3 +1,13 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// 連到網站上沒有的頁面（例如只在電腦上的 wiki/總索引）：顯示成一般文字、不能點，避免 404
+a.internal.broken {
+  color: inherit;
+  opacity: 1;
+  background: none;
+  pointer-events: none;
+  cursor: text;
+  text-decoration: none;
+}
