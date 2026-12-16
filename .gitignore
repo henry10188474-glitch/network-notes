@@ -3,8 +3,7 @@
 .obsidian/workspace-mobile.json
 .obsidian/cache
 .trash/
-# 私人筆記：只存在自己電腦，不會上傳到 GitHub，也不會出現在網站
-私人筆記/
+# content 裡不想公開的檔案
 content/private/
 # 三層架構：只有 content/ 公開；raw（原始資料）和 wiki（AI 整理層）不上傳
 /raw/
