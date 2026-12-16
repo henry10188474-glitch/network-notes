@@ -1,18 +1,18 @@
-# Obsidian 個人介面狀態（每台電腦不同，不用上傳）
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache
-.trash/
-# content 裡不想公開的檔案
-content/private/
-# 三層架構：只有 content/ 公開；raw（原始資料）和 wiki（AI 整理層）不上傳
-/raw/
-/wiki/
-# 本機建置產生的東西（Quartz 的套件、快取、輸出的網頁）
-public/
-node_modules/
-.quartz/
-.quartz-cache
-tsconfig.tsbuildinfo
+# Obsidian 個人介面狀態（每台電腦不同，不用上傳）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+# content 裡不想公開的檔案
+content/private/
+# 三層架構：只有 content/ 公開；raw（原始資料）和 wiki（AI 整理層）不上傳
+/raw/
+/wiki/
+# 本機建置產生的東西（Quartz 的套件、快取、輸出的網頁）
+public/
+node_modules/
+.quartz/
+.quartz-cache
+tsconfig.tsbuildinfo
 # 給 AI 做的作業和講義輸出（有我的名字，不公開）
 /Claude outputs/
