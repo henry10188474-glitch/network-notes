@@ -14,16 +14,16 @@ description: 用傳統工廠接單到出貨的流程，對照 DevOps 從寫程�
 
 DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線，中間的測試、打包、部署盡量交給工具自動跑。
 
-## 傳統工廠 vs [[DevOps概念|DevOps]]
+## 傳統工廠 vs DevOps
 
 | 傳統工廠 | DevOps | 工具 |
 | ---- | ---- | ---- |
 | 客戶需求、規格、訂單 | 需求、要寫什麼功能 | — |
 | 加工廠做零件 | 開發人員寫程式 | GitHub Codespaces、VS Code |
-| 倉庫集中放料 | 程式碼放進共享儲存庫 | [[GitHub]]、GitLab |
-| 品管檢驗 | 自動測試（單元測試、整合測試） | [[GitHub Actions]] |
-| 包裝成成品、入庫 | 打包成執行檔／映像檔存起來 | [[Docker Registry]] |
-| 物流配送給客戶 | 安裝部署到正式環境 | [[AWS]]、Linux 主機 |
+| 倉庫集中放料 | 程式碼放進共享儲存庫 | GitHub、GitLab |
+| 品管檢驗 | 自動測試（單元測試、整合測試） | GitHub Actions |
+| 包裝成成品、入庫 | 打包成執行檔／映像檔存起來 | Docker Registry |
+| 物流配送給客戶 | 安裝部署到正式環境 | AWS、Linux 主機 |
 
 ## CI/CD 是哪一段
 
@@ -44,6 +44,5 @@ DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線�
 %% AI 管理區：開始（這段由 AI 助手維護，內文以外的地方它不會動） %%
 ## 相關筆記
 
-- 概念：[[DevOps概念|DevOps]]、[[GitHub]]、[[GitHub Actions]]、[[Docker Registry]]、[[AWS]]
 - 相關文章：[[部落格實作流程]]（這個部落格本身就是用 GitHub + GitHub Actions 自動發布）
 %% AI 管理區：結束 %%
