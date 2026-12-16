@@ -6,6 +6,12 @@
 # 私人筆記：只存在自己電腦，不會上傳到 GitHub，也不會出現在網站
 私人筆記/
 content/private/
-# 本機預覽產生的東西
+# 三層架構：只有 content/ 公開；raw（原始資料）和 wiki（AI 整理層）不上傳
+/raw/
+/wiki/
+# 本機建置產生的東西（Quartz 的套件、快取、輸出的網頁）
 public/
 node_modules/
+.quartz/
+.quartz-cache
+tsconfig.tsbuildinfo

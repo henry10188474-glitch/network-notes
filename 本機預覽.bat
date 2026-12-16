@@ -1,16 +1,14 @@
 @echo off
 chcp 65001 >nul
-rem 用桌面上的 quartz 資料夾，把這個部落格的 content 轉成網頁在本機預覽
-set "BLOG=%~dp0"
-set "QUARTZ=%~dp0..\quartz"
-if not exist "%QUARTZ%\package.json" (
-  echo 找不到 Quartz，請先在桌面執行：git clone https://github.com/jackyzha0/quartz.git
+rem 在這個資料夾裡直接用 Quartz 建置並預覽部落格（需要先安裝 Node.js）
+cd /d "%~dp0"
+where node >nul 2>nul || (
+  echo 找不到 Node.js，請先到 nodejs.org 安裝 LTS 版
   pause
   exit /b 1
 )
-cd /d "%QUARTZ%"
 if not exist node_modules call npm ci
-call npx quartz plugin install --config "%BLOG%quartz.config.yaml"
+call node quartz/bootstrap-cli.mjs plugin install
 echo 預覽網址：http://localhost:8080 （關掉這個視窗就會停止）
-call npx quartz build --serve --config "%BLOG%quartz.config.yaml" -d "%BLOG%content"
+call node quartz/bootstrap-cli.mjs build --serve
 pause
