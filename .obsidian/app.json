@@ -5,5 +5,7 @@
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,
   "alwaysUpdateLinks": true,
-  "showFrontmatter": true
+  "showFrontmatter": true,
+  "promptDelete": false,
+  "showLineNumber": true
 }
