@@ -19,7 +19,7 @@ draft: false
 **流程：** 61～65 開 branch 寫、存、切換 ➜ 66～68 推上遠端 發 PR、審查 ➜ 69 合併 網站更新 ➜ 70～71 同步本機 刪掉 branch
 
 > [!note] 說明
-> 這節的指令是在雲端的同一個儲存庫副本執行的，終端機截圖的提示字是 `henry@雲端 ~/network-notes`，指令跟在自己電腦 PowerShell 打的一樣。網頁部分是在 GitHub 上操作的截圖。
+> 這節的指令是在雲端的同一個儲存庫副本執行的，終端機截圖的提示字是 `henry@雲端 ~/network-notes`（儲存庫當時的名字，現在叫 study-blog），指令跟在自己電腦 PowerShell 打的一樣。網頁部分是在 GitHub 上操作的截圖。
 
 ## 一、開一條自己的 branch（動作 61）
 

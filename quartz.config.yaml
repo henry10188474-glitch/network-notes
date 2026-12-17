@@ -3,8 +3,8 @@ extends: default
 configuration:
   pageTitle: 網工班學習歷程
   locale: zh-TW
-  # 網站網址（儲存庫網站一定要帶 /network-notes），少了這行網站內的連結會 404
-  baseUrl: henry10188474-glitch.github.io/network-notes
+  # 網站網址（儲存庫網站一定要帶 /study-blog），少了這行網站內的連結會 404
+  baseUrl: henry10188474-glitch.github.io/study-blog
   ignorePatterns:
     - private
     - templates

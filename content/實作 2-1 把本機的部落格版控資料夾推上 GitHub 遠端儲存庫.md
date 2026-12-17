@@ -9,7 +9,7 @@ draft: false
 
 ## 實作狀況
 
-- network-notes 一開始就已經推上 GitHub，動作 29～35（開遠端、連 origin、push、pull）等於早就做完了。
+- 部落格一開始就已經推上 GitHub，動作 29～35（開遠端、連 origin、push、pull）等於早就做完了。
 - 這篇是照講義把流程整理一遍，標「範例」的輸出是示意。
 
 > [!abstract] 這節在做什麼
@@ -25,12 +25,12 @@ push ↓　　↑ pull
 
 GitHub（遠端 origin）
 
-network-notes 儲存庫
+study-blog 儲存庫
 
 ## 一、在 GitHub 開一個空的遠端儲存庫（動作 29）
 
 1. 登入 GitHub → 右上角 **＋** → **New repository**。
-2. 名稱填 `study-blog`（我的叫 `network-notes`），選 **Public**。
+2. 名稱填 `study-blog`（儲存庫原本叫 network-notes，12/17 改名成 study-blog，跟講義一樣），選 **Public**。
 3. 其他都不要勾，README 也不要，要一個空的儲存庫 → **Create repository**。
 
 > [!note] 為什麼要空的
@@ -45,7 +45,7 @@ git remote -v
 → 看目前登記了哪些遠端。剛開始是空的。
 
 ```powershell
-git remote add origin https://github.com/henry10188474-glitch/network-notes.git
+git remote add origin https://github.com/henry10188474-glitch/study-blog.git
 ```
 
 → 把 GitHub 儲存庫的網址登記成 origin，之後打 origin 就代表這個網址。

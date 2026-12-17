@@ -10,7 +10,7 @@ draft: false
 ## 實作狀況
 
 - 這一節是在另一個練習資料夾 C:\study-blog 照講義從頭做一次的，截圖都是當時的 PowerShell 畫面。
-- 做完之後決定只維護這個 network-notes 部落格，study-blog 沒有推上 GitHub。
+- 這個練習資料夾後來刪掉了，沒有推上 GitHub；我實際在用的部落格儲存庫後來也改名成 study-blog，跟講義一樣。
 - 卡住的地方：PowerShell 執行原則擋住 npm、PowerShell 的 rm 不能加 -rf、指令打錯字（git intit）。
 
 > [!abstract] 這節在做什麼

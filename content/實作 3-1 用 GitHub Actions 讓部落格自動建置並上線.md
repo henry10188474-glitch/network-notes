@@ -18,7 +18,7 @@ draft: false
 **流程：** 36～37 複製官方流程檔 改三個地方 ➜ 38 存成一筆 commit ➜ 39 Pages 來源 選 GitHub Actions ➜ 40～41 push 看 Actions 跑 ➜ 42～43 打開網站驗收 看懂有幾站
 
 > [!note] 我的環境跟講義不一樣的地方
-> 講義用 PowerShell、資料夾在 `C:\study-blog`；我用 Git Bash，部落格放在桌面的「網工班」，儲存庫叫 `network-notes`。所以下面的指令我都照自己的環境改過，路徑用 `/`。
+> 講義用 PowerShell、資料夾在 `C:\study-blog`；我用 Git Bash，部落格放在桌面的「網工班」，儲存庫叫 `study-blog`（儲存庫原本叫 network-notes，12/17 改名成 study-blog，跟講義一樣）。所以下面的指令我都照自己的環境改過，路徑用 `/`。
 
 ## 一、到 Quartz 官方文件複製流程檔（動作 36）
 
@@ -121,7 +121,7 @@ git push
 → 這次推上去的紀錄裡有流程檔，GitHub 一收到 push 到 main，就照著流程檔開工。
 
 ```
-To https://github.com/henry10188474-glitch/network-notes
+To https://github.com/henry10188474-glitch/study-blog
    dfc5df5..a0a628b  main -> main
 ```
 
@@ -139,13 +139,13 @@ To https://github.com/henry10188474-glitch/network-notes
 
 ## 七、打開網站驗收（動作 42）
 
-瀏覽器打開 `https://henry10188474-glitch.github.io/network-notes/`，確認：首頁打得開、左邊看得到文章、點文章不會 404（圖 6）。
+瀏覽器打開 `https://henry10188474-glitch.github.io/study-blog/`，確認：首頁打得開、左邊看得到文章、點文章不會 404（圖 6）。
 
 ![[附件/實作/3-1/s42_home_r.png]]
 *圖 6　部落格首頁：紅框是已經發布的文章*
 
 > [!note] 我踩過的坑
-> 網址一定要帶 `/network-notes/`。一開始 `quartz.config.yaml` 沒設 `baseUrl`，點文章全部 404，要寫成 `baseUrl: henry10188474-glitch.github.io/network-notes` 才正常。
+> 網址一定要帶 `/study-blog/`。一開始 `quartz.config.yaml` 沒設 `baseUrl`，點文章全部 404，要寫成 `baseUrl: henry10188474-glitch.github.io/study-blog` 才正常。
 
 ## 八、打開流程檔，看有哪幾站（動作 43）
 
