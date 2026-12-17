@@ -45,5 +45,4 @@ DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線�
 ## 相關筆記
 
 - 概念：[[DevOps概念|DevOps]]、[[GitHub]]、[[GitHub Actions]]、[[Docker Registry]]、[[AWS]]
-- 相關文章：[[部落格實作流程]]（這個部落格本身就是用 GitHub + GitHub Actions 自動發布）
 %% AI 管理區：結束 %%
