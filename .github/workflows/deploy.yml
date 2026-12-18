@@ -69,9 +69,10 @@ jobs:
       - name: Check every article was built
         run: |
           missing=0
-          for f in content/*.md; do
+          # 文章分在資料夾裡，所以用 find 找全部（分類說明 tags/、範本 templates/、資料夾說明 index.md 不算文章）
+          files=$(find content -name '*.md' -not -path 'content/tags/*' -not -path 'content/templates/*' -not -name 'index.md')
+          while read -r f; do
             name=$(basename "$f" .md)
-            [ "$name" = "index" ] && continue  # 首頁上面已經檢查過
             # 網頁標題用 frontmatter 的 title，沒寫 title 才用檔名
             title=$(sed -n 's/^title: *//p' "$f" | head -n 1 | tr -d '\r"')
             [ -z "$title" ] && title="$name"
@@ -79,8 +80,8 @@ jobs:
               echo "::error::沒有找到這篇文章的網頁：$name"
               missing=$((missing+1))
             fi
-          done
-          echo "檢查了 $(ls content/*.md | grep -v "/index.md$" | wc -l) 篇文章，缺少 $missing 篇"
+          done <<< "$files"
+          echo "檢查了 $(echo "$files" | wc -l) 篇文章，缺少 $missing 篇"
           test "$missing" -eq 0
 
   # 第三站：前兩站都通過，才發布到 GitHub Pages
