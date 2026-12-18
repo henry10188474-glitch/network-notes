@@ -5,11 +5,11 @@ tags:
   - 雲端
   - CI-CD
   - 虛擬化/Docker
-description: "把 DevOps 課老師的 8 張白板改畫成流程圖：Git、GitHub Actions、Docker、部落格發布和存取授權，每張附步驟、指令和容易搞混的地方"
+description: "把 DevOps 課老師的 9 張白板改畫成流程圖：Git、GitHub Actions、Docker、部落格發布、存取授權和兩條上線路線，每張附步驟、指令和容易搞混的地方"
 draft: false
 ---
 
-DevOps 課上老師在白板畫了很多流程，我把它們整理成 8 張流程圖。觀念的介紹在 [[DevOps]]，這篇專門放圖。
+DevOps 課上老師在白板畫了很多流程，我把它們整理成 9 張流程圖。觀念的介紹在 [[DevOps]]，這篇專門放圖。
 
 > [!info] 怎麼看這篇
 > - 每一張都分成六個部分：主題、流程圖、步驟解說、相關指令、容易搞混的地方、老師白板原圖。
@@ -26,6 +26,7 @@ DevOps 課上老師在白板畫了很多流程，我把它們整理成 8 張流�
 | 06 | [從主機查看容器](#06從主機查看容器) | [[容器 2-1 檢查 nginx 容器並修改首頁]] |
 | 07 | [從筆記到網站發布](#07從筆記到網站發布) | [[P01-1 一篇文章怎麼變成學習部落格]] |
 | 08 | [程式部署與存取授權](#08程式部署與存取授權) | 觀念為主 |
+| 09 | [部落格的兩條上線路線](#09部落格的兩條上線路線pages-和-docker-映像檔) | 5-1 加碼 Lab |
 
 ---
 
@@ -586,6 +587,80 @@ flowchart TD
 
 > [!example]- 2722.jpg：部署與授權（點開展開）
 > ![[附件/devops-whiteboards/原照/2722.jpg]]
+
+---
+
+## 09　部落格的兩條上線路線：Pages 和 Docker 映像檔
+
+這張是 5-1 加碼 Lab（推上 GitHub 自動 test、build、deploy 到 Docker Hub）上課前的白板。左上角是這一段課的地圖：回顧 → Dockerfile → Docker Compose → 監控與告警。
+
+### 流程圖
+
+```mermaid
+flowchart TD
+  dev([作者]):::person --> md[Markdown 文章]:::local
+  md --> build[Build：把 md 轉成 html]:::step
+  build --> dir[產出的網頁資料夾]:::local
+  subgraph r1 [路線一：我現在的部落格]
+    pages[GitHub Pages]:::cloud
+  end
+  subgraph r2 [路線二：5-1 加碼 Lab]
+    df[Dockerfile<br>FROM nginx<br>COPY 網頁]:::step
+    img[Docker Image]:::local
+    hub[(Docker Hub)]:::cloud
+    srv[伺服器上的容器]:::local
+  end
+  dir -->|上傳| pages
+  pages --> r1user([讀者]):::person
+  dir --> df
+  df -->|docker build| img
+  img -->|docker push| hub
+  hub -->|docker pull| srv
+  srv --> r2user([使用者]):::person
+  classDef person fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+  classDef local fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef cloud fill:#dcfce7,stroke:#16a34a,color:#052e16
+  classDef step fill:#fef3c7,stroke:#d97706,color:#451a03
+```
+
+### 流程步驟解說
+
+1. **白板最上面一排是 Dockerfile 的基本用法**：把程式和 Dockerfile 放在一起，Build 之後得到 Docker Image。Dockerfile 就是 Build 時照著做的食譜。
+
+2. **中間一排（黑色）是我現在的部落格**：寫 Markdown，Build 把 md 轉成 html，產出一個網頁資料夾，放上 GitHub Pages，讀者就看得到。
+
+3. **最下面一排（紅色）是 5-1 要做的路線**：一樣從 Markdown 開始，但多寫一個 Dockerfile，用 `FROM nginx` 當底，再把網頁 `COPY` 進去，做成映像檔。
+
+4. 映像檔推上 Docker Hub，伺服器再拉下來開成容器，使用者連到伺服器看網站。
+
+5. 5-1 加碼 Lab 是把第 3、4 步交給 GitHub Actions：一推上 GitHub，就自動 test、build，再推到 Docker Hub。
+
+### 相關指令與用途
+
+| 指令或寫法 | 用途 |
+|---|---|
+| `FROM nginx:alpine` | Dockerfile 的第一行，用 nginx 當底，它負責把網頁送出去 |
+| `COPY public /usr/share/nginx/html` | 把做好的網頁複製到 nginx 放網頁的地方 |
+| `docker build -t 帳號/study-blog:標籤 .` | 照 Dockerfile 建置映像檔 |
+| `docker push 帳號/study-blog:標籤` | 推上 Docker Hub |
+| `docker pull`、`docker run -d -p 8080:80 映像檔` | 在伺服器下載並開成容器 |
+
+這些我在 [[容器 3-2 建置快取、dockerignore 與正式版 v2]] 和 [[容器 4-1 把映像檔推上 Docker Hub]] 手動做過一次，5-1 是把同樣的事寫成自動流程。
+
+### 容易混淆的觀念
+
+- **兩條路線的終點不一樣**：Pages 是 GitHub 幫我放網頁；Docker 路線是我自己有一台伺服器在跑容器，Docker Hub 只是放映像檔的倉庫，不會幫我開網站。
+
+- **路線二的 Build 做了兩次**：一次是 md 轉 html，一次是 docker build 把網頁包成映像檔，兩個 build 不是同一件事。
+
+- **FROM nginx 不是寫部落格用的**：nginx 只負責把做好的網頁送給瀏覽器，Markdown 要先轉好才放得進去。
+
+- **推上 Docker Hub 需要登入**：自動流程裡的帳號和 Token 要放在 GitHub 的 Secrets，不能寫進流程檔，跟第 04 張一樣。
+
+### 老師白板原圖
+
+> [!example]- 5-1 上課白板（點開展開）
+> ![[附件/devops-whiteboards/原照/5-1.jpg]]
 
 ---
 
