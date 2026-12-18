@@ -49,3 +49,9 @@ AI 助手每次整理後在最下面加一筆，舊的不刪。
 - DevOps 白板總覽 overview.png（7 MB）改成 overview.jpg（約 2 MB）
 - wiki：總索引改成依資料夾分類列出 33 篇文章；GitHub、GitHub Actions、Docker Registry 概念頁補上提到的實作文章，拿掉已刪除的「部落格實作流程」
 - 網站的屬性區不顯示 aliases（quartz.config.yaml 加上 note-properties 設定）
+
+## [2026-12-18] 新增 | DevOps 課堂白板圖解
+- 新增文章 [[DevOps 課堂白板圖解]]：8 張白板改成 Mermaid 流程圖（第 03 張用 gitGraph），每張有步驟、指令、易混淆觀念，白板原照放在可摺疊的提示框
+- 白板原照 10 張放在 content/附件/devops-whiteboards/原照/
+- DevOps 文章的白板段落改成一行連結；board-01～08.png、overview.jpg 不再被引用，網站不會發布（檔案留在儲存庫）
+- 首頁、雲端資料夾說明加上這篇
