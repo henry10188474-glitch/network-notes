@@ -42,6 +42,44 @@ DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線�
 我只負責寫和 push，後面全部是自動的。
 
 %% AI 管理區：開始（這段由 AI 助手維護，內文以外的地方它不會動） %%
+## DevOps 課堂白板圖解
+
+[開啟八張總覽與白板照片索引（PNG，約 7 MB）](附件/devops-whiteboards/overview.png)
+
+每張圖下方都有老師的白板照片和檔名。從總覽右下角的索引，可以用照片編號找到對應的圖。
+
+### 01　從寫程式到上線
+
+![[附件/devops-whiteboards/board-01.png]]
+
+### 02　Git 的四個位置
+
+![[附件/devops-whiteboards/board-02.png]]
+
+### 03　Git 多人協作與分支合併
+
+![[附件/devops-whiteboards/board-03.png]]
+
+### 04　GitHub Actions 自動建置
+
+![[附件/devops-whiteboards/board-04.png]]
+
+### 05　映像檔如何變成容器？
+
+![[附件/devops-whiteboards/board-05.png]]
+
+### 06　從主機查看容器
+
+![[附件/devops-whiteboards/board-06.png]]
+
+### 07　從筆記到網站發布
+
+![[附件/devops-whiteboards/board-07.png]]
+
+### 08　程式部署與存取授權
+
+![[附件/devops-whiteboards/board-08.png]]
+
 ## 相關筆記
 
 - 概念：[[DevOps概念|DevOps]]、[[GitHub]]、[[GitHub Actions]]、[[Docker Registry]]、[[AWS]]
