@@ -3,7 +3,7 @@ title: 容器 3-2 建置快取、dockerignore 與正式版 v2
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "v1 有 1.53 GB，改用 nginx 只送靜態網頁後，v2 剩 105 MB"
 draft: false
 ---

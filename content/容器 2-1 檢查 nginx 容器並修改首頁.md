@@ -3,7 +3,7 @@ title: 容器 2-1 檢查 nginx 容器並修改首頁
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "看容器的日誌、進到容器裡面，把預設首頁改成施工頁"
 draft: false
 ---

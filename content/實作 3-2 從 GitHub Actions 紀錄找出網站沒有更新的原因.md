@@ -3,7 +3,8 @@ title: 實作 3-2 從 GitHub Actions 紀錄找出網站沒有更新的原因
 date: 2026-12-16
 tags:
   - 實作
-  - Git
+  - CI-CD
+description: "網站沒更新時，從 Actions 的紀錄找出是哪一站、哪一行出錯"
 draft: false
 ---
 

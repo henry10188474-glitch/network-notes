@@ -3,7 +3,7 @@ title: 容器 3-1 查看 Dockerfile 並建置映像檔
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "看懂 Dockerfile，把 Quartz 部落格做成自己的映像檔 v1 並跑起來"
 draft: false
 ---

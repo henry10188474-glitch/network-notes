@@ -3,7 +3,7 @@ title: 容器 4-1 把映像檔推上 Docker Hub
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "把 v2 推上 Docker Hub，再用一台空白環境下載下來跑，模擬交付給同事"
 draft: false
 ---

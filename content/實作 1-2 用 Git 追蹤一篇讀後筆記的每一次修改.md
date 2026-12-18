@@ -4,6 +4,7 @@ date: 2026-12-16
 tags:
   - 實作
   - Git
+description: "寫一篇讀後筆記，練習存之前用 git diff 看改了哪裡、一件事存一筆，以及撤回存錯的那一筆"
 draft: false
 ---
 

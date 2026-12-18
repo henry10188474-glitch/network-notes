@@ -3,7 +3,7 @@ title: 容器 4-2 用 compose 管理寫作環境
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "把一長串 docker run 的參數寫進 compose.yaml，一行指令啟動和收掉"
 draft: false
 ---

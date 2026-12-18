@@ -2,8 +2,8 @@
 title: P01-3 Git GUI 和 Git 指令對照
 date: 2026-12-14
 tags:
-  - 心得
   - Git
+  - 部落格
 description: "第一次架部落格的過程：同一個步驟用 Git GUI 按按鈕和打指令各怎麼做"
 draft: false
 ---

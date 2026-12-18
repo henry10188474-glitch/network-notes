@@ -3,6 +3,7 @@ title: DevOps簡單介紹
 date: 2026-12-14
 tags:
   - 雲端
+  - CI-CD
 description: 用傳統工廠接單到出貨的流程，對照 DevOps 從寫程式到上線的軟體生產流程
 ---
 
@@ -41,7 +42,6 @@ DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線�
 
 我只負責寫和 push，後面全部是自動的。
 
-%% AI 管理區：開始（這段由 AI 助手維護，內文以外的地方它不會動） %%
 ## DevOps 課堂白板圖解
 
 [開啟八張總覽與白板照片索引（PNG，約 7 MB）](附件/devops-whiteboards/overview.png)
@@ -80,6 +80,7 @@ DevOps 就是把這兩邊接起來，從寫程式到上線變成一條生產線�
 
 ![[附件/devops-whiteboards/board-08.png]]
 
+%% AI 管理區：開始（這段由 AI 助手維護，內文以外的地方它不會動） %%
 ## 相關筆記
 
 - 概念：[[DevOps概念|DevOps]]、[[GitHub]]、[[GitHub Actions]]、[[Docker Registry]]、[[AWS]]

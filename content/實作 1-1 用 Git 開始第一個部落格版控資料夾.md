@@ -4,6 +4,7 @@ date: 2026-12-16
 tags:
   - 實作
   - Git
+description: "把 Quartz 範本複製成自己的版控資料夾，設定 raw、wiki 不公開，安裝套件並在本機預覽"
 draft: false
 ---
 

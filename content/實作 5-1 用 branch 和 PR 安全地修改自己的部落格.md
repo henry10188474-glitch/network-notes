@@ -4,12 +4,13 @@ date: 2026-12-16
 tags:
   - 實作
   - Git
+description: "改東西先開 branch，用 PR 檢查差異再合併，main 一直保持可以上線的狀態"
 draft: false
 ---
 
 ## 實作狀況
 
-- 動作 61～71 都做完了，PR #1「新增：關於我」已經合併，網站上有「關於我」。
+- 動作 61～71 都做完了，PR#1「新增：關於我」已經合併，網站上有「關於我」。
 - 終端機截圖是在雲端的同一個儲存庫副本跑的；網頁部分是在 GitHub 上操作。
 - 網頁合併會用帳號的 Gmail 當作者，所以改用指令合併，保持用 noreply 信箱。
 
@@ -110,7 +111,7 @@ git push -u origin update-about
 
 ## 七、發 PR，申請合進 main（動作 67）
 
-推上去之後，倉庫首頁出現黃色提示（圖 8），點 Compare & pull request，填標題和說明（圖 9），再按 Create pull request，PR #1 就建好了（圖 10）。
+推上去之後，倉庫首頁出現黃色提示（圖 8），點 Compare & pull request，填標題和說明（圖 9），再按 Create pull request，PR#1 就建好了（圖 10）。
 
 ![[附件/實作/5-1/67a-出現黃色提示.jpg]]
 *圖 8　update-about had recent pushes，旁邊是 Compare & pull request*
@@ -119,7 +120,7 @@ git push -u origin update-about
 *圖 9　base 是 main、compare 是 update-about，顯示 Able to merge*
 
 ![[附件/實作/5-1/67c-PR建立完成.jpg]]
-*圖 10　PR #1 狀態是 Open，要把 1 筆 commit 合進 main*
+*圖 10　PR#1 狀態是 Open，要把 1 筆 commit 合進 main*
 
 ## 八、自己審查修改的差異（動作 68）
 
@@ -153,7 +154,7 @@ git push origin main
 *圖 13　用指令合併並推上 main*
 
 ![[附件/實作/5-1/69c-PR已合併.jpg]]
-*圖 14　PR #1 變成紫色的 Merged*
+*圖 14　PR#1 變成紫色的 Merged*
 
 接著按 Delete branch，GitHub 上的 update-about 就刪掉了（圖 15）。合併等於在 main 多一筆紀錄，Actions 自動跑了三站，網站更新（圖 16）。
 

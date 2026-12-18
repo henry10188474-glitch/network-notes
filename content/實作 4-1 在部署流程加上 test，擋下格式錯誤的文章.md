@@ -3,7 +3,8 @@ title: 實作 4-1 在部署流程加上 test，擋下格式錯誤的文章
 date: 2026-12-16
 tags:
   - 實作
-  - Git
+  - CI-CD
+description: "在 test 站加一條規則：每篇文章都要有 title 和 date，少一個就擋下來不讓它上線"
 draft: false
 ---
 

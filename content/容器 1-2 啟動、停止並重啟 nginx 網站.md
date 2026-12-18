@@ -3,7 +3,7 @@ title: 容器 1-2 啟動、停止並重啟 nginx 網站
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "用一行指令開一個 nginx 網站，練習停止和重新啟動容器"
 draft: false
 ---

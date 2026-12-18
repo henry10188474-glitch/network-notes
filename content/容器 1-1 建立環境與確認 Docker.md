@@ -3,7 +3,7 @@ title: 容器 1-1 建立環境與確認 Docker
 date: 2026-12-17
 tags:
   - 實作
-  - 虛擬化
+  - 虛擬化/Docker
 description: "在 Codespaces 準備好環境，拉一個映像檔、執行一次、再清掉容器"
 draft: false
 ---

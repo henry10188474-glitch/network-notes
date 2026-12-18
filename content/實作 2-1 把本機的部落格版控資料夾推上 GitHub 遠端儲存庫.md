@@ -4,6 +4,7 @@ date: 2026-12-16
 tags:
   - 實作
   - Git
+description: "在 GitHub 開儲存庫、設定 origin，把本機的版本 push 上去，再用 pull 拿回網頁上的修改"
 draft: false
 ---
 
