@@ -48,3 +48,4 @@ AI 助手每次整理後在最下面加一筆，舊的不刪。
 - 實作 1-2：已刪除的「我的學習部落格會怎麼運作」連結改連 [[P01-1 一篇文章怎麼變成學習部落格]]
 - DevOps 白板總覽 overview.png（7 MB）改成 overview.jpg（約 2 MB）
 - wiki：總索引改成依資料夾分類列出 33 篇文章；GitHub、GitHub Actions、Docker Registry 概念頁補上提到的實作文章，拿掉已刪除的「部落格實作流程」
+- 網站的屬性區不顯示 aliases（quartz.config.yaml 加上 note-properties 設定）

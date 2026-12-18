@@ -16,3 +16,10 @@ configuration:
       header: Noto Sans TC
       body: Noto Sans TC
       code: IBM Plex Mono
+
+# 文章屬性區不顯示 aliases（aliases 只用來讓舊網址轉到新位置）
+plugins:
+  - source: "@quartz-community/note-properties"
+    options:
+      excludedProperties:
+        - aliases
