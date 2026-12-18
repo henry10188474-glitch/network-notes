@@ -5,11 +5,11 @@ tags:
   - 雲端
   - CI-CD
   - 虛擬化/Docker
-description: "把 DevOps 課老師的 9 張白板改畫成流程圖：Git、GitHub Actions、Docker、部落格發布、存取授權和兩條上線路線，每張附步驟、指令和容易搞混的地方"
+description: "把 DevOps 課老師的 10 張白板改畫成流程圖：Git、GitHub Actions、Docker、Compose、部落格發布、存取授權和兩條上線路線，每張附步驟、指令和容易搞混的地方"
 draft: false
 ---
 
-DevOps 課上老師在白板畫了很多流程，我把它們整理成 9 張流程圖。觀念的介紹在 [[DevOps]]，這篇專門放圖。
+DevOps 課上老師在白板畫了很多流程，我把它們整理成 10 張流程圖。觀念的介紹在 [[DevOps]]，這篇專門放圖。
 
 > [!info] 怎麼看這篇
 > - 每一張都分成六個部分：主題、流程圖、步驟解說、相關指令、容易搞混的地方、老師白板原圖。
@@ -27,6 +27,7 @@ DevOps 課上老師在白板畫了很多流程，我把它們整理成 9 張流�
 | 07 | [從筆記到網站發布](#07從筆記到網站發布) | [[P01-1 一篇文章怎麼變成學習部落格]] |
 | 08 | [程式部署與存取授權](#08程式部署與存取授權) | 觀念為主 |
 | 09 | [部落格的兩條上線路線](#09部落格的兩條上線路線pages-和-docker-映像檔) | 5-1 加碼 Lab |
+| 10 | [Docker Compose：好幾個容器一起跑](#10docker-compose好幾個容器一起跑要想的事) | [[容器 4-2 用 compose 管理寫作環境]] |
 
 ---
 
@@ -661,6 +662,96 @@ flowchart TD
 
 > [!example]- 5-1 上課白板（點開展開）
 > ![[附件/devops-whiteboards/原照/5-1.jpg]]
+
+---
+
+## 10　Docker Compose：好幾個容器一起跑要想的事
+
+一個系統常常不只一個容器，例如自己寫的程式（A）加上別人做好的資料庫（B）。這張白板列出把它們放在一起時要解決的問題，Docker Compose 就是用來處理這些的。
+
+### 流程圖
+
+```mermaid
+flowchart TD
+  user([使用者]):::person -->|只連到 A| A
+  subgraph net [同一個 network]
+    A[容器 A<br>自己寫的程式]:::local
+    B[容器 B<br>別人做好的組件<br>例如資料庫]:::cloud
+  end
+  A -->|用服務名稱找到 B| B
+  B -.->|④ B 要先準備好| A
+  df[Dockerfile]:::step -->|⑤ build| A
+  img[(現成的 Image)]:::cloud -->|⑤ 直接拉| B
+  A --- va[(A 的資料)]:::local
+  B --- vb[(B 的資料)]:::local
+  classDef person fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+  classDef local fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef cloud fill:#dcfce7,stroke:#16a34a,color:#052e16
+  classDef step fill:#fef3c7,stroke:#d97706,color:#451a03
+```
+
+### 流程步驟解說
+
+1. **需求**：系統要 A、B 兩個容器一起合作才能動。
+
+2. **① 這些組件要怎麼溝通**：把 A、B 放進同一個 network，A 就能用 B 的名稱找到它，不用記 IP。白板左邊那個框，就是把 A、B 圈在同一個 network 裡。
+
+3. **③ 滿足原始需求**：使用者只會連到 A，A 再去找 B 拿資料，B 不用開放給外面。
+
+4. **④ 容器之間的順序**：A 一啟動就要連 B，B 還沒好，A 就會出錯，所以要先開 B 再開 A。
+
+5. **⑤ 容器怎麼建立**：自己寫的程式用 Dockerfile **build**；固定用別人的組件（像資料庫）就**直接拉 Image**。白板右上角的紅色小圖就是這兩種：App 從 Dockerfile build 出來，B 直接用 Image。
+
+6. 每個容器下面的圓圈，是它要保存資料的地方。容器刪掉，資料還要在。
+
+### 相關指令與用途
+
+把上面這些寫進一個 `compose.yaml`，大概長這樣：
+
+```yaml
+services:
+  app:            # 容器 A：自己寫的程式
+    build: .      # ⑤ 用 Dockerfile build
+    ports:
+      - "8080:3000"
+    depends_on:   # ④ 先開 db 再開 app
+      - db
+  db:             # 容器 B：別人做好的組件
+    image: mysql:8   # ⑤ 直接拉 Image
+    volumes:
+      - db-data:/var/lib/mysql
+volumes:
+  db-data:
+```
+
+→ 同一個 compose.yaml 裡的服務，會自動放進同一個 network，app 用 `db` 這個名稱就連得到資料庫（①）。`db` 沒有寫 `ports`，外面連不到，只有 app 連得到（③）。
+
+| 指令 | 用途 |
+|---|---|
+| `docker compose up -d` | 照 compose.yaml 把所有容器建好、在背景啟動 |
+| `docker compose ps` | 看這個 compose.yaml 的容器狀態 |
+| `docker compose logs -f 服務名` | 看某個容器的日誌 |
+| `docker compose down` | 把容器和 network 一起收掉，volume 會留著 |
+| `docker compose down -v` | 連 volume 一起刪，資料會不見，要小心 |
+
+我在 [[容器 4-2 用 compose 管理寫作環境]] 用過 compose，不過那次只有一個服務，這張講的是好幾個服務一起跑的情況。
+
+### 容易混淆的觀念
+
+- **depends_on 只管「先開」，不管「準備好」**：資料庫的容器開了，不代表資料庫已經可以連。要等它真的好，要再加 healthcheck。
+
+- **容器之間不要用 localhost**：在 A 裡面打 localhost，指的是 A 自己。要連 B，用 B 的服務名稱。
+
+- **build 和 image 二選一**：自己的程式會一直改，所以每次 build；別人的組件不會改，直接拉現成的就好。
+
+- **只有使用者要連的容器才需要 ports**：資料庫不開 ports 比較安全。
+
+- **down 和 down -v 差很多**：down 只收掉容器，資料還在；加 `-v` 連資料一起刪。
+
+### 老師白板原圖
+
+> [!example]- Docker Compose 上課白板（點開展開）
+> ![[附件/devops-whiteboards/原照/Compose.jpg]]
 
 ---
 

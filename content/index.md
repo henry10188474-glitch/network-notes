@@ -67,7 +67,7 @@ description: "雲端與資安工程師培訓班的學習筆記和實作紀錄，
 分類：[[tags/雲端|雲端]]
 
 - [[DevOps]]：用傳統工廠接單到出貨的流程，對照 DevOps 從寫程式到上線的軟體生產流程
-- [[DevOps 課堂白板圖解]]：把老師的 9 張白板改畫成流程圖：Git、GitHub Actions、Docker、部落格發布、存取授權和兩條上線路線
+- [[DevOps 課堂白板圖解]]：把老師的 10 張白板改畫成流程圖：Git、GitHub Actions、Docker、Compose、部落格發布、存取授權和兩條上線路線
 
 ## 🙋 關於
 
